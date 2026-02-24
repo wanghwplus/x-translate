@@ -1,0 +1,64 @@
+/* Make article a positioning anchor */
+article[data-testid="tweet"] {
+  position: relative;
+}
+
+/* X-Translate button */
+.xt-btn {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  font-size: 28px;
+  padding: 0;
+  opacity: 0;
+  transition: opacity 0.2s, background-color 0.2s;
+}
+
+/* Show on article hover */
+article[data-testid="tweet"]:hover .xt-btn,
+.xt-btn:focus {
+  opacity: 0.6;
+}
+
+.xt-btn:hover {
+  opacity: 1 !important;
+  background: rgba(128, 128, 128, 0.15);
+}
+
+/* Restore state */
+.xt-btn--restore {
+  opacity: 0.7;
+}
+
+/* Loading spinner */
+.xt-btn--loading {
+  opacity: 1 !important;
+  pointer-events: none;
+}
+
+.xt-btn--loading::after {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 28px;
+  margin: 14px auto;
+  border: 2px solid rgba(128, 128, 128, 0.3);
+  border-top-color: rgba(128, 128, 128, 0.8);
+  border-radius: 50%;
+  animation: xt-spin 0.6s linear infinite;
+}
+
+@keyframes xt-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

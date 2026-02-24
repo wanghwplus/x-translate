@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "X Translate",
+  "version": "1.0.0",
+  "description": "在 X.com 推文旁添加翻译按钮，一键翻译为简体中文",
+  "permissions": [],
+  "host_permissions": [
+    "https://translate.googleapis.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://x.com/*", "*://twitter.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
