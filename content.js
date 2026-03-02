@@ -30,6 +30,7 @@
   function saveOriginalNodes(tweetTextEl) {
     const clones = [];
     for (const child of tweetTextEl.childNodes) {
+      if (child.nodeType === 1 && child.classList.contains("xt-btn")) continue;
       clones.push(child.cloneNode(true));
     }
     return clones;
@@ -50,6 +51,7 @@
     if (btn.dataset.translated === "true") {
       const saved = originalNodes.get(article);
       if (saved) restoreOriginalNodes(tweetTextEl, saved);
+      tweetTextEl.appendChild(btn);
       btn.dataset.translated = "false";
       btn.textContent = "🌐";
       btn.title = "翻译推文";
@@ -69,6 +71,7 @@
     try {
       const translated = await translateText(originalText);
       tweetTextEl.textContent = translated;
+      tweetTextEl.appendChild(btn);
       btn.dataset.translated = "true";
       btn.textContent = "↩";
       btn.title = "还原原文";
@@ -80,6 +83,7 @@
       // Restore on failure
       const saved = originalNodes.get(article);
       if (saved) restoreOriginalNodes(tweetTextEl, saved);
+      tweetTextEl.appendChild(btn);
       setTimeout(() => {
         btn.textContent = "🌐";
         btn.title = "翻译推文";
@@ -104,8 +108,8 @@
       handleClick(btn, article);
     });
 
-    // Insert button inside article, positioned at bottom-right via CSS
-    article.appendChild(btn);
+    // Insert button inline after the last text in the tweet
+    tweetTextEl.appendChild(btn);
   }
 
   function scanTweets() {

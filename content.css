@@ -1,24 +1,18 @@
-/* Make article a positioning anchor */
-article[data-testid="tweet"] {
-  position: relative;
-}
-
-/* X-Translate button */
+/* X-Translate button — inline after tweet text */
 .xt-btn {
-  position: absolute;
-  right: 4px;
-  bottom: 4px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 56px;
-  height: 56px;
+  width: 32px;
+  height: 32px;
   border: none;
   border-radius: 50%;
   background: transparent;
   cursor: pointer;
-  font-size: 28px;
+  font-size: 20px;
   padding: 0;
+  margin-left: 4px;
+  vertical-align: middle;
   opacity: 0;
   transition: opacity 0.2s, background-color 0.2s;
 }
@@ -34,7 +28,7 @@ article[data-testid="tweet"]:hover .xt-btn,
   background: rgba(128, 128, 128, 0.15);
 }
 
-/* Restore state */
+/* Restore state — always visible */
 .xt-btn--restore {
   opacity: 0.7;
 }
@@ -48,9 +42,8 @@ article[data-testid="tweet"]:hover .xt-btn,
 .xt-btn--loading::after {
   content: "";
   display: block;
-  width: 28px;
-  height: 28px;
-  margin: 14px auto;
+  width: 20px;
+  height: 20px;
   border: 2px solid rgba(128, 128, 128, 0.3);
   border-top-color: rgba(128, 128, 128, 0.8);
   border-radius: 50%;
