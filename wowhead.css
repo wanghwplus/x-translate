@@ -1,0 +1,41 @@
+/* X-Translate Wowhead — translate button in comment sort bar */
+.xt-wh-btn {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 10px;
+  background: #3b82f6;
+  color: #fff !important;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none !important;
+  transition: background-color 0.2s, opacity 0.2s;
+  vertical-align: middle;
+}
+
+.xt-wh-btn:hover {
+  background: #2563eb;
+  text-decoration: none !important;
+}
+
+/* Restore state */
+.xt-wh-btn--restore {
+  background: #6b7280;
+}
+
+.xt-wh-btn--restore:hover {
+  background: #4b5563;
+}
+
+/* Loading state */
+.xt-wh-btn--loading {
+  background: #9ca3af;
+  cursor: wait;
+}
+
+/* Translated comment indicator */
+.xt-translated {
+  border-left: 3px solid #3b82f6;
+  padding-left: 8px;
+}
